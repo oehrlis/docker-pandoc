@@ -189,6 +189,21 @@ docker run --rm -v $PWD:/workdir:z -e MERMAID_SKIP_RENDERING=true oehrlis/pandoc
   document.md -o output.pdf --lua-filter /usr/local/share/pandoc/filters/mermaid.lua
 ```
 
+### Table rules filter
+
+`/usr/local/share/pandoc/filters/table-rules.lua` is shipped in every variant. It enforces the
+doc-template table rules at build time and fails the build (exit 1, rule id on stderr):
+`DL001` every table has a caption, `DL002` at most 4 columns, `DL003` at most 80 characters per cell.
+
+```bash
+docker run --rm -v $PWD:/workdir:z oehrlis/pandoc \
+  document.md -o output.pdf \
+  --lua-filter /usr/local/share/pandoc/filters/table-rules.lua
+```
+
+Source of truth is `shared/doc-templates/filters/table-rules.lua` in ai-toolkit; the copy here is refreshed
+with `make sync-table-rules` (`AI_TOOLKIT=<checkout>`), never edited in place.
+
 **Supported Diagram Types:**
 
 - Flowcharts

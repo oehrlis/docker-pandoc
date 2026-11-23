@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `table-rules.lua` Lua filter shipped in all variants at `/usr/local/share/pandoc/filters/table-rules.lua`
+  (next to `mermaid.lua`): `--lua-filter table-rules.lua` fails the build with rule id DL001 (no caption),
+  DL002 (more than 4 columns) or DL003 (cell longer than 80 chars). Verbatim copy from ai-toolkit
+  (`shared/doc-templates/filters/table-rules.lua`); refresh with `make sync-table-rules`.
+
 ### Changed
 
 - `make tag` and `make release` now push commit and tag to origin automatically;

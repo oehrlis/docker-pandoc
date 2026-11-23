@@ -254,6 +254,9 @@ RUN set -eux; \
 RUN mkdir -p /usr/local/share/pandoc/filters
 COPY mermaid.lua /usr/local/share/pandoc/filters/mermaid.lua
 
+# --- Copy table rules Lua filter (all variants; source of truth: ai-toolkit) ----
+COPY table-rules.lua /usr/local/share/pandoc/filters/table-rules.lua
+
 # --- Define volume, workdir, entrypoint ---------------------------------------
 VOLUME ["${WORKDIR}"]
 WORKDIR "${WORKDIR}"

@@ -161,6 +161,23 @@ test-all: ## Test all locally built variants
 	done
 
 # ------------------------------------------------------------------------------
+# Sync table-rules.lua from ai-toolkit (source of truth)
+# ------------------------------------------------------------------------------
+AI_TOOLKIT ?= $(HOME)/Repos/own/oehrlis/ai-toolkit
+
+.PHONY: sync-table-rules
+sync-table-rules: ## Refresh table-rules.lua from ai-toolkit (AI_TOOLKIT=<checkout>)
+	@src="$(AI_TOOLKIT)/shared/doc-templates/filters/table-rules.lua"; \
+	[ -f "$$src" ] || { echo "ERROR: not found: $$src" >&2; exit 1; }; \
+	{ sed -n '1p' "$$src"; \
+	  printf '%s\n' '--' \
+	    '-- Source of truth: ai-toolkit, shared/doc-templates/filters/table-rules.lua. This is a verbatim copy' \
+	    '-- shipped in the image (/usr/local/share/pandoc/filters/). Do not edit here - change it in ai-toolkit' \
+	    '-- and run `make sync-table-rules` (AI_TOOLKIT=<path to ai-toolkit checkout>).'; \
+	  sed -n '2,$$p' "$$src"; } > table-rules.lua.tmp && mv table-rules.lua.tmp table-rules.lua; \
+	git diff --stat -- table-rules.lua
+
+# ------------------------------------------------------------------------------
 # Lint targets
 # ------------------------------------------------------------------------------
 .PHONY: lint
